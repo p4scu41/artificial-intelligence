@@ -1,0 +1,23 @@
+- [Default to no commits unless asked](keep-changes-local-no-commits.md) — never push or open PRs; commit locally only on an explicit request
+- [Never commit or push to main](never-commit-to-main.md) — check the branch before every commit; checkout can switch between turns
+- [Aryeo test bootstrap quirks](aryeo-test-bootstrap-quirks.md) — frozen clock, swapped console Kernel, partial vendor/ mount
+- [Jira first, then pp/ branch](jira-first-branch-naming.md) — create ticket before branching; branch = pp/<TICKET-ID>-short-title
+- [Record decisions as ADRs](record-decisions-as-adrs.md) — every decision, approved or mine: one ADR each; JDM in JDM/decisions/, rate limiter in ~/Documents/Projects/rate-limiter/docs/decisions/
+- [Run only relevant tests](run-only-relevant-tests.md) — never the full suite; test paths of changed code and its dependents
+- [No diff printing](no-diff-printing.md) — use git diff --stat or targeted reads, never full diffs
+- [eloquent-compatibility adoption](eloquent-compatibility-adoption.md) — package published (0.2.1); Listing compat shipped; spec/guide paths; positions blocked
+- [PR title = fix(TICKET): Jira title](pr-title-jira-format.md) — use the Jira summary verbatim, not my own summary
+- [Artisan command naming](artisan-command-naming.md) — aryeo:<domain>:<action>, backfills use backfill-
+- [Datadog, not Sentry](datadog-not-sentry.md) — observability recs use Datadog Error Tracking/APM/logs/RUM only
+- [Watch spawned agents](watch-spawned-agents.md) — arm a completion watch when spawning Solo/background agents
+- [Post reviews inline](post-reviews-inline.md) — PR findings go as inline comments on code lines; body holds only out-of-diff findings + missing tests
+- [Query through relationships](query-through-relationships.md) — `$group->listing()->withTrashed()->value(...)` over `Listing::whereKey($fk)`; in code and reviews
+- [Media compat tracking artifact](media-compat-tracking-artifact.md) — live PR stack, rollout steps, open issues; read before media compat reviews
+- [Follow Project conventions](follow-project-conventions.md) — AGENTS.md "Project conventions" in my code and as a review check (model queries over DB, events, factories)
+- [Media compat Jira Epic](media-compat-jira-epic.md) — ASALM-1107 tracks all Media Compatibility tickets; check its children before saying no ticket exists
+- [Copilot review rules](copilot-auto-reviews-on-push.md) — auto-review per push only on non-draft PRs; drafts need a manual request; max 3 Copilot fix rounds
+- [Compat install SQL reference](compatibility-install-sql-reference.md) — JDM/compatibility-install-sql.md: `compatibility:sql install` output per compat model; read the model section before compat work
+- [Worktree Docker isolation and cleanup](worktree-docker-isolation-and-cleanup.md) — free ports for worktree containers; `compatibility:cache` after setup before any artisan/git commit (not for read-only); closing a subagent deletes its containers, DBs and other worktree resources
+- [Stacked PRs share context](stacked-prs-share-context.md) — stacked PR agents read each other's threads and commits, keep both consistent, edit only their own PR
+- [Highlight artifact code](highlight-artifact-code.md) — every code snippet in an artifact gets syntax highlighting, light and dark
+- [Read PR review bodies](read-pr-review-bodies.md) — fetch reviews API bodies + issue comments, not only reviewThreads; I missed a CHANGES_REQUESTED body once
